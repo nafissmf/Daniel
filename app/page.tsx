@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
 import { Countdown } from "@/components/countdown";
-import { DepartmentPanel } from "@/components/department-panel";
+import { Icon } from "@/components/icon";
 import { Motion } from "@/components/motion";
+import { ProgramGrid } from "@/components/program-grid";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import {
+  cabinetPhilosophy,
   faqs,
   gallery,
   missions,
   pills,
   profiles,
-  programs,
-  team,
+  site,
+  stakeholders,
+  strategicIssues,
+  values,
+  vision,
 } from "@/lib/content";
 import { jsonLd } from "@/lib/seo";
 
@@ -40,291 +45,374 @@ export default function HomePage() {
       <SiteHeader />
       <Motion />
 
-      <main>
-      <header className="hero" id="beranda">
-        <div className="bg ia im" role="img" aria-label="Gedung Rektorat Universitas Diponegoro" />
-        <div
-          className="blob"
-          style={{
-            width: 420,
-            height: 160,
-            right: -120,
-            bottom: 60,
-            borderRadius: "50%",
-            transform: "rotate(-18deg)",
-            zIndex: 2,
-          }}
-        />
-        <div className="wrap">
-          <div className="txt">
-            <span className="tag">Bersama untuk FSM yang Lebih Baik</span>
-            <h1>
-              Daniel <span>&</span> Kaylila
-            </h1>
-            <p className="sub">
-              Dua mahasiswa Undip dengan pengalaman kepemimpinan, organisasi, dan pengabdian.
-            </p>
-            <div className="cta">
-              <a href="#tentang" className="btn btn-o">
-                Kenali Lebih Lanjut →
-              </a>
-              <button type="button" className="play">
-                <i>▶</i> Tonton Video
-              </button>
+      <main id="main-content">
+        <header className="hero" id="beranda">
+          <div className="bg ia im" role="img" aria-label="Gedung Rektorat Universitas Diponegoro" />
+          <div
+            className="blob"
+            style={{
+              width: 420,
+              height: 160,
+              right: -120,
+              bottom: 60,
+              borderRadius: "50%",
+              transform: "rotate(-18deg)",
+              zIndex: 2,
+            }}
+          />
+          <div className="wrap">
+            <div className="txt">
+              <span className="tag">{site.cabinet} · Untuk BEM FSM Undip 2027</span>
+              <h1>
+                Daniel <span>&</span> Kaylila
+              </h1>
+              <p className="sub">{site.tagline}</p>
+              <div className="cta">
+                <a
+                  href={site.gdoPdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-o"
+                >
+                  <Icon name="file-text" size={16} />
+                  <span>Baca GDO</span>
+                  <Icon name="arrow-right" size={16} />
+                </a>
+                <a
+                  href={site.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-l"
+                >
+                  <Icon name="instagram" size={16} />
+                  <span>Instagram</span>
+                  <Icon name="arrow-right" size={15} />
+                </a>
+              </div>
+            </div>
+            <div className="duo">
+              <div className="ph i4 im" role="img" aria-label="Daniel dan Kaylila" />
             </div>
           </div>
-          <div className="duo">
-            <div className="ph i4 im" role="img" aria-label="Daniel dan Kaylila" />
-          </div>
-        </div>
-        <div className="pills">
-          {pills.map((pill) => (
-            <div key={pill.title}>
-              {pill.icon}
-              <span>
-                <b>{pill.title}</b>
-                <small>{pill.text}</small>
-              </span>
-            </div>
-          ))}
-        </div>
-      </header>
-
-      <section id="tentang" className="reveal" style={{ paddingTop: 70 }}>
-        <div className="wrap about">
-          <div>
-            <span className="dash" />
-            <small>Tentang Paslon</small>
-            <div className="big">Daniel & Kaylila</div>
-            <p>
-              Daniel Lamganda Tua Gultom dari Informatika dan Kaylila Alexandra Nesta dari Kimia
-              hadir dengan rekam jejak kepemimpinan, riset, serta kerja kolaboratif di lingkungan
-              Undip.
-            </p>
-            <a href="#visi" className="btn btn-o" style={{ marginTop: 20 }}>
-              Selengkapnya →
-            </a>
-          </div>
-          <div className="pic i3 im" role="img" aria-label="Daniel dan Kaylila di taman kampus">
-            <div className="script">
-              Bersama
-              <br />
-              Mewujudkan
-              <br />
-              Undip yang
-              <br />
-              Lebih Baik
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="profil" className="reveal" style={{ paddingTop: 15 }}>
-        <div className="wrap">
-          <div className="head">
-            <div>
-              <span className="dash" />
-              <h2>Profil Kandidat</h2>
-              <p>Rekam jejak kepemimpinan dan kontribusi di kampus.</p>
-            </div>
-          </div>
-          <div className="profiles">
-            {profiles.map((profile) => (
-              <article key={profile.name} className="card profile">
-                <span className="role">{profile.role}</span>
-                <h3>{profile.name}</h3>
-                <p>{profile.summary}</p>
-                <ul>
-                  {profile.points.map((point) => (
-                    <li key={point}>{point}</li>
-                  ))}
-                </ul>
-              </article>
+          <div className="pills">
+            {pills.map((pill) => (
+              <div key={pill.title}>
+                <span className="pill-ic">
+                  <Icon name={pill.icon} size={18} />
+                </span>
+                <span>
+                  <b>{pill.title}</b>
+                  <small>{pill.text}</small>
+                </span>
+              </div>
             ))}
           </div>
-        </div>
-      </section>
+        </header>
 
-      <section id="visi" className="reveal" style={{ paddingTop: 20 }}>
-        <div className="wrap vm">
-          <div className="visi ib im">
-            <h2>👁 Visi</h2>
-            <p>
-              Menghadirkan ruang kolaboratif bagi mahasiswa untuk bertumbuh, berdaya, dan memberi
-              dampak melalui kepemimpinan yang inklusif.
-            </p>
-          </div>
-          <div className="card misi">
-            <span className="sq">〰</span>
-            <h2>🎯 Misi</h2>
-            <ol>
-              {missions.map((mission, index) => (
-                <li key={mission}>
-                  <span>{index + 1}</span>
-                  {mission}
-                </li>
+        <section id="tentang" className="reveal">
+          <div className="wrap">
+            <div className="about">
+              <div>
+                <span className="dash" />
+                <small>Tentang {site.cabinet}</small>
+                <h2 className="big">Senyawa Berlabuh</h2>
+                <blockquote className="about-quote">
+                  “{cabinetPhilosophy.quote}”
+                  <cite>— {cabinetPhilosophy.quoteSource}</cite>
+                </blockquote>
+                <div className="about-meaning">
+                  <div>
+                    <strong>
+                      {cabinetPhilosophy.senyawa.word}{" "}
+                      <span>{cabinetPhilosophy.senyawa.phonetic}</span>
+                    </strong>
+                    <p>{cabinetPhilosophy.senyawa.meaning}</p>
+                  </div>
+                  <div>
+                    <strong>
+                      {cabinetPhilosophy.berlabuh.word}{" "}
+                      <span>{cabinetPhilosophy.berlabuh.phonetic}</span>
+                    </strong>
+                    <p>{cabinetPhilosophy.berlabuh.meaning}</p>
+                  </div>
+                </div>
+              </div>
+              <div className="about-emblem">
+                <img
+                  src="/images/logo-senyawa-berlabuh.png"
+                  alt="Logo Kabinet Senyawa Berlabuh"
+                  width={552}
+                  height={599}
+                  className="emblem-img"
+                />
+                <div className="script">
+                  Senyawa Merekat,
+                  <br />
+                  Berlabuh Bermanfaat
+                </div>
+              </div>
+            </div>
+
+            <div className="logo-grid">
+              {cabinetPhilosophy.logoMeanings.map((item) => (
+                <article key={item.title} className="card logo-card">
+                  <span className="logo-ic">
+                    <Icon name={item.icon} size={20} />
+                  </span>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </article>
               ))}
-            </ol>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="program" className="reveal">
-        <div className="prog-w" style={{ maxWidth: 1300, margin: "0 auto", paddingRight: 24 }}>
-          <div className="circ ia im" role="img" aria-label="Kampus Undip" />
-          <div>
+        <section id="profil" className="reveal">
+          <div className="wrap">
             <div className="head">
               <div>
                 <span className="dash" />
-                <h2>Program Unggulan</h2>
-                <p>Program kerja kami untuk mewujudkan Undip yang lebih baik.</p>
+                <h2>Profil Kandidat</h2>
+                <p>Rekam jejak kepemimpinan dan kontribusi di FSM Universitas Diponegoro.</p>
               </div>
-              <a href="#program" className="btn btn-l">
-                Lihat Semua →
-              </a>
             </div>
-            <div className="prog">
-              {programs.map((program) => (
-                <a key={program.title} href="#program" className="card">
-                  <div className="t">
-                    <span className="ic">{program.icon}</span>
-                    <div>
-                      <h3>{program.title}</h3>
-                      <p>{program.description}</p>
-                    </div>
-                  </div>
-                  <em>→</em>
-                </a>
+            <div className="profiles">
+              {profiles.map((profile) => (
+                <article key={profile.name} className="card profile">
+                  <span className="role">{profile.role}</span>
+                  <h3>{profile.name}</h3>
+                  <p>{profile.summary}</p>
+                  <ul role="list">
+                    {profile.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </article>
               ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="reveal" style={{ paddingTop: 10 }}>
-        <div className="wrap">
-          <div className="dept">
-            <div className="ph ib im" aria-hidden="true" />
-            <h2>Untuk Setiap Departemen</h2>
-            <p>Program kerja yang relevan untuk seluruh departemen di Undip</p>
-            <DepartmentPanel />
+        <section id="isu-strategis" className="reveal">
+          <div className="wrap">
+            <div className="head">
+              <div>
+                <span className="dash" />
+                <h2>Isu Strategis</h2>
+                <p>
+                  Isu Kesejahteraan Mahasiswa sebagai persoalan jangka panjang yang menjadi fokus
+                  pengawalan BEM FSM Undip 2027.
+                </p>
+              </div>
+            </div>
+            <div className="issues-grid">
+              {strategicIssues.map((issue) => (
+                <article key={issue.title} className="card issue-card">
+                  <span className="issue-ic">
+                    <Icon name={issue.icon} size={20} />
+                  </span>
+                  <h3>{issue.title}</h3>
+                  <p>{issue.description}</p>
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="galeri" className="reveal">
-        <div className="wrap">
-          <div className="head">
+        <section id="visi" className="reveal">
+          <div className="wrap">
+            <div className="vm">
+              <div className="visi ib im">
+                <h2 className="h-icon">
+                  <Icon name="eye" size={24} />
+                  <span>Visi</span>
+                </h2>
+                <p>“{vision}”</p>
+              </div>
+              <div className="card misi">
+                <span className="sq" aria-hidden="true">
+                  <Icon name="waves" size={28} />
+                </span>
+                <h2 className="h-icon">
+                  <Icon name="target" size={24} />
+                  <span>Misi</span>
+                </h2>
+                <ol role="list">
+                  {missions.map((mission, index) => (
+                    <li key={mission}>
+                      <span>{index + 1}</span>
+                      {mission}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+
+            <div className="values-wrap">
+              <div className="head values-head">
+                <div>
+                  <span className="dash" />
+                  <h2>Lima Nilai Kabinet</h2>
+                  <p>Kompas perilaku seluruh fungsionaris Kabinet Senyawa Berlabuh.</p>
+                </div>
+              </div>
+              <div className="values-grid">
+                {values.map((val, index) => (
+                  <article key={val.title} className="card value-card">
+                    <span className="value-num">0{index + 1}</span>
+                    <h3>{val.title}</h3>
+                    <p>{val.description}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="program" className="reveal">
+          <div className="prog-w">
+            <div
+              className="prog-photo i3 im"
+              role="img"
+              aria-label="Daniel dan Kaylila di taman kampus"
+            />
+            <div>
+              <div className="head">
+                <div>
+                  <span className="dash" />
+                  <h2>8 Program Kerja Unggulan</h2>
+                  <p>
+                    Klik setiap program untuk melihat rincian tujuan, target capaian, dan linimasa
+                    pelaksanaannya.
+                  </p>
+                </div>
+              </div>
+              <ProgramGrid />
+            </div>
+          </div>
+        </section>
+
+        <section id="galeri" className="reveal">
+          <div className="wrap">
+            <div className="head">
+              <div>
+                <span className="dash" />
+                <h2>Momen Kampanye</h2>
+                <p>Potret perjalanan dan semangat kami di lingkungan FSM Universitas Diponegoro.</p>
+              </div>
+            </div>
+            <div className="gal">
+              {gallery.map((item, index) => (
+                <div
+                  key={`${item.label}-${index}`}
+                  className={item.className}
+                  data-l={item.label}
+                  role="img"
+                  aria-label={item.label}
+                  style={item.position ? { backgroundPosition: item.position } : undefined}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="aspirasi" className="reveal">
+          <div className="wrap asp">
             <div>
               <span className="dash" />
-              <h2>Momen Kampanye</h2>
-              <p>Potret perjalanan dan semangat kami dalam berkampanye</p>
-            </div>
-            <a href="#galeri" className="btn btn-l">
-              Lihat Galeri →
-            </a>
-          </div>
-          <div className="gal">
-            {gallery.map((item, index) => (
-              <div
-                key={`${item.label}-${index}`}
-                className={item.className}
-                data-l={item.label}
-                role="img"
-                aria-label={item.label}
-                style={item.position ? { backgroundPosition: item.position } : undefined}
+              <h2>Serap Aspirasi</h2>
+              <p>
+                Setiap suara mahasiswa FSM berhak mendapat kepastian tindak lanjut, pelaporan
+                progres yang transparan, serta pendampingan ruang aman yang setara hingga PSDKU
+                Rembang.
+              </p>
+              <a
+                href={site.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-n"
               >
-                {item.label === "Dokumentasi" ? <i>▶</i> : null}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="aspirasi" className="reveal">
-        <div className="wrap asp">
-          <div>
-            <span className="dash" />
-            <h2>Sarap Aspirasi</h2>
-            <p>Kami mendengar dan berkomitmen untuk menampung aspirasi seluruh mahasiswa.</p>
-            <a href="#aspirasi" className="btn btn-n">
-              Kirim Aspirasi →
-            </a>
-          </div>
-          <div className="card quote">
-            <q>Bersama, kita wujudkan Undip yang lebih inklusif, inovatif, dan berdaya saing.</q>
-            <span>— Daniel & Kaylila</span>
-          </div>
-          <div className="mega" aria-hidden="true">
-            📢
-          </div>
-        </div>
-      </section>
-
-      <section id="pemilihan" className="reveal" style={{ paddingTop: 10 }}>
-        <div className="wrap">
-          <div className="vote">
-            <div className="ph ia im" aria-hidden="true" />
-            <div>
-              <h2>Hari Pemilihan</h2>
-              <p className="l">Jangan lupa gunakan hak suara Anda!</p>
-              <Countdown />
-            </div>
-            <div className="side">
-              <a href="#pemilihan" className="btn btn-o">
-                Suara Sekarang →
+                <Icon name="instagram" size={15} />
+                <span>Instagram @senyawa_berlabuh</span>
+                <Icon name="arrow-right" size={15} />
               </a>
-              <br />
-              <span className="script">
-                Suara Anda
-                <br />
-                Untuk Masa Depan Undip!
+            </div>
+            <div className="card quote">
+              <span className="quote-toa" aria-hidden="true">
+                <Icon name="megaphone" size={22} strokeWidth={1.8} />
+              </span>
+              <q>{cabinetPhilosophy.quote}</q>
+              <span>
+                — {cabinetPhilosophy.quoteSource} · {site.greeting}, Daniel & Kaylila
               </span>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="faq" className="reveal" style={{ paddingTop: 20 }}>
-        <div className="wrap tf">
-          <div>
-            <span className="dash" />
-            <h2>Tim & Pendukung</h2>
-            <p style={{ fontSize: ".82rem", color: "var(--muted)", marginTop: 4 }}>
-              Bersama tim solid untuk kemenangan kita!
-            </p>
-            <div className="team">
-              {team.map((member) => (
-                <div key={member.name}>
-                  <i>{member.icon}</i>
-                  {member.name}
-                </div>
-              ))}
-            </div>
-          </div>
-          <div>
-            <div className="head" style={{ margin: 0 }}>
+        <section id="pemilihan" className="reveal">
+          <div className="wrap">
+            <div className="vote">
+              <div className="ph ia im" aria-hidden="true" />
               <div>
-                <span className="dash" />
-                <h2>FAQ</h2>
-                <p>Pertanyaan yang sering diajukan</p>
+                <h2>Hari Pemilihan · {site.electionDateLabel}</h2>
+                <p className="l">
+                  Pemira BEM FSM Undip 2027 terbuka bagi seluruh mahasiswa aktif 7 prodi FSM
+                  termasuk PSDKU Informatika Rembang.
+                </p>
+                <Countdown />
               </div>
-              <a href="#faq" className="btn btn-l">
-                Lihat Semua →
-              </a>
-            </div>
-            <div className="card faq">
-              {faqs.map((item) => (
-                <details key={item.question}>
-                  <summary>{item.question}</summary>
-                  <p>{item.answer}</p>
-                </details>
-              ))}
+              <div className="side">
+                <span className="script">
+                  {site.tagline}
+                  <br />
+                  Untuk BEM FSM Undip 2027
+                </span>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
+        <section id="faq" className="reveal">
+          <div className="wrap tf">
+            <div>
+              <span className="dash" />
+              <h2>Sinergi Stakeholder</h2>
+              <p className="stake-sub">
+                Tiga ranah kolaborasi internal dan eksternal Kabinet Senyawa Berlabuh.
+              </p>
+              <div className="stake-list">
+                {stakeholders.map((item) => (
+                  <article key={item.domain} className="card stake-card">
+                    <div className="stake-head">
+                      <span className="stake-ic">
+                        <Icon name={item.icon} size={18} />
+                      </span>
+                      <h3>{item.domain}</h3>
+                    </div>
+                    <p>{item.partners}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="head" style={{ margin: 0 }}>
+                <div>
+                  <span className="dash" />
+                  <h2>FAQ</h2>
+                  <p>Pertanyaan seputar GDO Kabinet Senyawa Berlabuh dan Pemira FSM Undip 2027</p>
+                </div>
+              </div>
+              <div className="card faq">
+                {faqs.map((item) => (
+                  <details key={item.question}>
+                    <summary>{item.question}</summary>
+                    <p>{item.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
       <SiteFooter />
     </>

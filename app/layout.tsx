@@ -23,16 +23,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
     default: seo.title,
-    template: "%s | Daniel & Kaylila",
+    template: "%s | Senyawa Berlabuh — Daniel & Kaylila",
   },
   description: seo.description,
   keywords: seo.keywords,
-  applicationName: "Daniel & Kaylila",
+  applicationName: "Kabinet Senyawa Berlabuh — Daniel & Kaylila",
   authors: [
     { name: "Daniel Lamganda Tua Gultom" },
     { name: "Kaylila Alexandra Nesta" },
   ],
-  creator: "Daniel & Kaylila",
+  creator: "Kabinet Senyawa Berlabuh — Daniel & Kaylila",
   category: "Pendidikan",
   alternates: {
     canonical: "/",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     locale: "id_ID",
     type: "website",
     url: "/",
-    siteName: "Daniel & Kaylila",
+    siteName: "Kabinet Senyawa Berlabuh — Daniel & Kaylila",
     images: [seo.image],
   },
   twitter: {
@@ -62,11 +62,23 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="id" className={`${plusJakarta.variable} ${caveat.variable} motion`}>
+    <html
+      lang="id"
+      suppressHydrationWarning
+      className={`${plusJakarta.variable} ${caveat.variable} motion`}
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){document.documentElement.dataset.theme=s;var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=s;}}catch(e){}`,
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

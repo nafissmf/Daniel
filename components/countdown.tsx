@@ -50,10 +50,10 @@ export function Countdown() {
   ];
 
   return (
-    <div className="count" aria-live="polite" aria-label="Hitung mundur menuju hari pemilihan">
+    <div className="count" role="timer" aria-label="Hitung mundur menuju hari pemilihan">
       {units.map((unit) => (
         <div key={unit.label}>
-          <b key={unit.value}>{unit.value}</b>
+          <b>{unit.value}</b>
           <small>{unit.label}</small>
         </div>
       ))}
