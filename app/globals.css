@@ -5,6 +5,8 @@
 .i2 { background-image: url('/images/i2.jpg'); }
 .i3 { background-image: url('/images/i3.jpg'); }
 .i4 { background-image: url('/images/i4.jpg'); }
+.i5 { background-image: url('/images/i5.jpg'); }
+.i6 { background-image: url('/images/i6.jpg'); }
 
 .im {
   background-size: cover;
@@ -1027,7 +1029,7 @@ section {
 .gal {
   display: grid;
   grid-template-columns: 1.7fr 1fr 1fr;
-  grid-template-rows: 140px 140px;
+  grid-template-rows: 185px 185px;
   gap: 14px;
 }
 
@@ -1038,36 +1040,14 @@ section {
   box-shadow: var(--shadow);
 }
 
-.gal > div::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 48%, rgba(1, 21, 34, .78) 100%);
-  pointer-events: none;
-}
-
 .gal .big {
   grid-row: span 2;
-}
-
-.gal > div::after {
-  content: attr(data-l);
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  bottom: 10px;
-  z-index: 1;
-  color: #fff;
-  font-size: .74rem;
-  line-height: 1.25;
-  font-weight: 700;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, .85);
 }
 
 @media (max-width: 700px) {
   .gal {
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 200px 155px 155px;
+    grid-template-rows: 210px 165px 165px;
     gap: 10px;
   }
   .gal .big {
@@ -1078,7 +1058,7 @@ section {
 
 @media (max-width: 420px) {
   .gal {
-    grid-template-rows: 185px 145px 145px;
+    grid-template-rows: 195px 155px 155px;
   }
 }
 

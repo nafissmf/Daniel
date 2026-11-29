@@ -354,11 +354,11 @@ export const programs: ProgramItem[] = [
 ];
 
 export const gallery = [
-  { className: "big i1 im", label: "Widya Puraya Undip", position: "50% 72%" },
-  { className: "i4 im", label: "Daniel & Kaylila", position: "50% 43%" },
-  { className: "i3 im", label: "Kampus Undip", position: "50% 52%" },
-  { className: "i2 im", label: "Senyawa Berlabuh", position: "50% 62%" },
-  { className: "ib im", label: "Dekanat FSM Acintya Prasada", position: "50% 40%" },
+  { className: "big i1 im", label: "Daniel dan Kaylila di depan Widya Puraya Undip", position: "50% 55%" },
+  { className: "i4 im", label: "Daniel dan Kaylila di taman kampus FSM Undip", position: "50% 32%" },
+  { className: "i5 im", label: "Potret resmi Daniel dan Kaylila Kabinet Senyawa Berlabuh", position: "50% 20%" },
+  { className: "i2 im", label: "Daniel dan Kaylila di tangga kampus Undip", position: "50% 42%" },
+  { className: "i6 im", label: "Potret duduk Daniel dan Kaylila Kabinet Senyawa Berlabuh", position: "50% 46%" },
 ];
 
 export const stakeholders: { icon: IconName; domain: string; partners: string }[] = [

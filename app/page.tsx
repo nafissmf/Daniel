@@ -297,8 +297,11 @@ export default function HomePage() {
             <div className="head">
               <div>
                 <span className="dash" />
-                <h2>Momen Kampanye</h2>
-                <p>Potret perjalanan dan semangat kami di lingkungan FSM Universitas Diponegoro.</p>
+                <h2>Mengenal Lebih Dekat</h2>
+                <p>
+                  Sosok di balik Kabinet Senyawa Berlabuh—kebersamaan, semangat, dan komitmen
+                  Daniel &amp; Kaylila untuk BEM FSM Undip 2027.
+                </p>
               </div>
             </div>
             <div className="gal">
@@ -306,7 +309,6 @@ export default function HomePage() {
                 <div
                   key={`${item.label}-${index}`}
                   className={item.className}
-                  data-l={item.label}
                   role="img"
                   aria-label={item.label}
                   style={item.position ? { backgroundPosition: item.position } : undefined}
