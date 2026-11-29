@@ -361,27 +361,6 @@ export const gallery = [
   { className: "i6 im", label: "Potret duduk Daniel dan Kaylila Kabinet Senyawa Berlabuh", position: "50% 46%" },
 ];
 
-export const stakeholders: { icon: IconName; domain: string; partners: string }[] = [
-  {
-    icon: "heart-handshake",
-    domain: "Ranah Pelayanan",
-    partners:
-      "Dekanat & Mahasiswa FSM, HMD/PS & UKM-F, Kesma & Harkam BEM Undip/Fakultas se-Undip, Satgas PPK Undip, IKA FSM & Prodi, Perusahaan/Industri, Lembaga Beasiswa.",
-  },
-  {
-    icon: "megaphone",
-    domain: "Ranah Pergerakan",
-    partners:
-      "Dekanat & Mahasiswa FSM, Ormawa & LPM se-Undip, Sospol BEM Undip & Bidang Pergerakan Fakultas, Aliansi BEM Fakultas se-Undip Raya, Forum Komunikasi Mahasiswa, Masyarakat.",
-  },
-  {
-    icon: "users",
-    domain: "Ranah Pengabdian",
-    partners:
-      "Dekanat & Mahasiswa FSM, Sosmas & Lingkungan Hidup BEM Undip, Bidang Pengabdian Fakultas se-Undip, Dinas Lingkungan Hidup Kota Semarang, Dusun Indrokilo (Desa Lerep, Ungaran Barat), Masyarakat.",
-  },
-];
-
 export const faqs = [
   {
     question: "Kapan pelaksanaan Pemira BEM FSM Undip 2027?",
@@ -402,11 +381,6 @@ export const faqs = [
     question: "Apa isu strategis utama yang dikawal BEM FSM Undip 2027?",
     answer:
       "Isu Kesejahteraan Mahasiswa dengan tiga fokus utama: kepastian dan transparansi tindak lanjut aspirasi (termasuk honorarium aslab/asprak, sarana laboratorium, dan birokrasi proposal), penyusunan pedoman dukungan awal serta rujukan kasus kekerasan bersama Satgas PPK Undip, serta pemerataan akses kemahasiswaan hingga PSDKU Informatika Rembang.",
-  },
-  {
-    question: "Apa peran Unit Penjamin Mutu Organisasi (PMO) dalam kabinet ini?",
-    answer:
-      "Unit PMO menjaga mutu tata kelola internal BEM FSM melalui KPI yang objektif, sistem apresiasi formal yang adil dan transparan, pembekalan bersama lintas perangkat, serta pendampingan dokumentasi dan regenerasi organisasi.",
   },
   {
     question: "Di mana saya dapat membaca dokumen GDO secara lengkap?",

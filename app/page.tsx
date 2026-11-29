@@ -13,7 +13,6 @@ import {
   pills,
   profiles,
   site,
-  stakeholders,
   strategicIssues,
   values,
   vision,
@@ -375,43 +374,21 @@ export default function HomePage() {
         </section>
 
         <section id="faq" className="reveal">
-          <div className="wrap tf">
-            <div>
-              <span className="dash" />
-              <h2>Sinergi Stakeholder</h2>
-              <p className="stake-sub">
-                Tiga ranah kolaborasi internal dan eksternal Kabinet Senyawa Berlabuh.
-              </p>
-              <div className="stake-list">
-                {stakeholders.map((item) => (
-                  <article key={item.domain} className="card stake-card">
-                    <div className="stake-head">
-                      <span className="stake-ic">
-                        <Icon name={item.icon} size={18} />
-                      </span>
-                      <h3>{item.domain}</h3>
-                    </div>
-                    <p>{item.partners}</p>
-                  </article>
-                ))}
+          <div className="wrap faq-wrap">
+            <div className="head" style={{ margin: 0 }}>
+              <div>
+                <span className="dash" />
+                <h2>FAQ</h2>
+                <p>Pertanyaan seputar GDO Kabinet Senyawa Berlabuh dan Pemira FSM Undip 2027</p>
               </div>
             </div>
-            <div>
-              <div className="head" style={{ margin: 0 }}>
-                <div>
-                  <span className="dash" />
-                  <h2>FAQ</h2>
-                  <p>Pertanyaan seputar GDO Kabinet Senyawa Berlabuh dan Pemira FSM Undip 2027</p>
-                </div>
-              </div>
-              <div className="card faq">
-                {faqs.map((item) => (
-                  <details key={item.question}>
-                    <summary>{item.question}</summary>
-                    <p>{item.answer}</p>
-                  </details>
-                ))}
-              </div>
+            <div className="card faq">
+              {faqs.map((item) => (
+                <details key={item.question}>
+                  <summary>{item.question}</summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
