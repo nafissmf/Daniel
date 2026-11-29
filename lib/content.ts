@@ -354,11 +354,14 @@ export const programs: ProgramItem[] = [
 ];
 
 export const gallery = [
-  { className: "big i1 im", label: "Daniel dan Kaylila di depan Widya Puraya Undip", position: "50% 55%" },
-  { className: "i4 im", label: "Daniel dan Kaylila di taman kampus FSM Undip", position: "50% 32%" },
-  { className: "i5 im", label: "Potret resmi Daniel dan Kaylila Kabinet Senyawa Berlabuh", position: "50% 20%" },
+  { className: "i1 im", label: "Daniel dan Kaylila di depan Widya Puraya Undip", position: "50% 50%" },
+  { className: "i7 im", label: "Daniel dan Kaylila menyapa dengan hangat", position: "50% 15%" },
+  { className: "i4 im", label: "Daniel dan Kaylila di taman kampus FSM Undip", position: "50% 35%" },
+  { className: "i5 im", label: "Potret resmi Daniel dan Kaylila Kabinet Senyawa Berlabuh", position: "50% 18%" },
   { className: "i2 im", label: "Daniel dan Kaylila di tangga kampus Undip", position: "50% 42%" },
-  { className: "i6 im", label: "Potret duduk Daniel dan Kaylila Kabinet Senyawa Berlabuh", position: "50% 46%" },
+  { className: "i8 im", label: "Daniel dan Kaylila mengajak melangkah bersama", position: "50% 42%" },
+  { className: "i6 im", label: "Potret duduk Daniel dan Kaylila Kabinet Senyawa Berlabuh", position: "50% 40%" },
+  { className: "i9 im", label: "Daniel dan Kaylila menyambut mahasiswa FSM Undip", position: "50% 15%" },
 ];
 
 export const faqs = [

@@ -7,6 +7,9 @@
 .i4 { background-image: url('/images/i4.jpg'); }
 .i5 { background-image: url('/images/i5.jpg'); }
 .i6 { background-image: url('/images/i6.jpg'); }
+.i7 { background-image: url('/images/i7.jpg'); }
+.i8 { background-image: url('/images/i8.jpg'); }
+.i9 { background-image: url('/images/i9.jpg'); }
 
 .im {
   background-size: cover;
@@ -74,6 +77,9 @@
   --footer-border: rgba(1, 21, 34, .12);
   --footer-link: #364B58;
   --footer-link-hover: var(--logo-burgundy);
+  --pill-glass-bg: linear-gradient(135deg, rgba(255, 255, 255, .74), rgba(247, 244, 238, .54));
+  --pill-glass-border: rgba(255, 255, 255, .78);
+  --pill-glass-shadow: 0 12px 30px rgba(1, 21, 34, .14), inset 0 1px 0 rgba(255, 255, 255, .92), inset 0 -1px 0 rgba(1, 21, 34, .06);
 
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
@@ -131,6 +137,9 @@
     --footer-border: rgba(216, 209, 193, .1);
     --footer-link: rgba(231, 225, 212, .76);
     --footer-link-hover: #FFFFFF;
+    --pill-glass-bg: linear-gradient(135deg, rgba(24, 38, 49, .74), rgba(14, 26, 35, .58));
+    --pill-glass-border: rgba(255, 255, 255, .18);
+    --pill-glass-shadow: 0 14px 32px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .24), inset 0 -1px 0 rgba(0, 0, 0, .28);
   }
 }
 
@@ -180,6 +189,9 @@
   --footer-border: rgba(216, 209, 193, .1);
   --footer-link: rgba(231, 225, 212, .76);
   --footer-link-hover: #FFFFFF;
+  --pill-glass-bg: linear-gradient(135deg, rgba(24, 38, 49, .74), rgba(14, 26, 35, .58));
+  --pill-glass-border: rgba(255, 255, 255, .18);
+  --pill-glass-shadow: 0 14px 32px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .24), inset 0 -1px 0 rgba(0, 0, 0, .28);
 }
 
 html {
@@ -1025,41 +1037,178 @@ section {
   }
 }
 
-/* galeri */
-.gal {
+/* galeri carousel */
+.carousel-btn {
   display: grid;
-  grid-template-columns: 1.7fr 1fr 1fr;
-  grid-template-rows: 185px 185px;
-  gap: 14px;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  min-inline-size: 34px;
+  min-block-size: 34px;
+  flex: none;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--head);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform .25s var(--ease-out), background .25s var(--ease-out), color .25s var(--ease-out);
 }
 
-.gal > div {
-  border-radius: 16px;
+.carousel-btn:hover {
+  background: color-mix(in srgb, var(--accent-text) 12%, transparent);
+  color: var(--accent-text);
+}
+
+.carousel-btn:active {
+  transform: scale(.94);
+}
+
+.carousel-track {
+  --slide-w: clamp(238px, 32vw, 350px);
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  padding: 24px calc(50% - var(--slide-w) / 2) 44px;
+  scrollbar-width: none;
+}
+
+.carousel-slide {
+  flex: 0 0 var(--slide-w);
+  scroll-snap-align: center;
   position: relative;
-  overflow: hidden;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.carousel-slide[data-active="true"] {
+  z-index: 3;
+  cursor: default;
+}
+
+.carousel-card {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 24px;
   box-shadow: var(--shadow);
+  border: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  transform-style: preserve-3d;
+  transition: border-color .35s var(--ease-out), box-shadow .35s var(--ease-out);
 }
 
-.gal .big {
-  grid-row: span 2;
+.carousel-slide[data-active="true"] .carousel-card {
+  border-color: color-mix(in srgb, var(--accent-text) 52%, var(--line));
+  box-shadow: 0 26px 52px rgba(1, 21, 34, .28);
 }
 
-@media (max-width: 700px) {
-  .gal {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 210px 165px 165px;
-    gap: 10px;
+@keyframes carousel-coverflow {
+  0% {
+    transform: perspective(1000px) rotateY(-28deg) scale(.82);
+    opacity: .62;
   }
-  .gal .big {
-    grid-column: span 2;
-    grid-row: span 1;
+  30% {
+    transform: perspective(1000px) rotateY(-18deg) scale(.9);
+    opacity: .82;
+  }
+  50% {
+    transform: perspective(1000px) rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+  70% {
+    transform: perspective(1000px) rotateY(18deg) scale(.9);
+    opacity: .82;
+  }
+  100% {
+    transform: perspective(1000px) rotateY(28deg) scale(.82);
+    opacity: .62;
   }
 }
 
-@media (max-width: 420px) {
-  .gal {
-    grid-template-rows: 195px 155px 155px;
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .carousel-slide .carousel-card {
+      will-change: transform;
+      animation: carousel-coverflow auto linear both;
+      animation-timeline: view(inline);
+    }
   }
+  @supports not ((animation-timeline: view()) and (animation-range: entry)) {
+    .carousel-slide .carousel-card {
+      transition: transform .42s var(--ease-out), opacity .42s var(--ease-out), border-color .35s var(--ease-out), box-shadow .35s var(--ease-out);
+    }
+    .carousel-slide[data-side="left"] .carousel-card {
+      transform: perspective(1000px) rotateY(18deg) scale(.88);
+      opacity: .72;
+    }
+    .carousel-slide[data-side="right"] .carousel-card {
+      transform: perspective(1000px) rotateY(-18deg) scale(.88);
+      opacity: .72;
+    }
+    .carousel-slide[data-side="center"] .carousel-card {
+      transform: perspective(1000px) rotateY(0deg) scale(1);
+      opacity: 1;
+    }
+  }
+}
+
+.carousel-dock {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  margin-top: -54px;
+}
+
+.carousel-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 6px;
+  border-radius: 999px;
+  background: var(--pill-glass-bg);
+  border: 1px solid var(--pill-glass-border);
+  box-shadow: var(--pill-glass-shadow);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  max-width: 100%;
+}
+
+.carousel-markers {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  padding-inline: 2px;
+}
+
+.carousel-markers button {
+  display: grid;
+  place-items: center;
+  min-inline-size: 24px;
+  min-block-size: 34px;
+  padding: 8px 3px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.carousel-markers button::after {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--head) 28%, transparent);
+  transition: width .32s var(--ease-out), background .32s var(--ease-out);
+}
+
+.carousel-markers button[aria-current="true"]::after {
+  width: 26px;
+  background: var(--accent-text);
 }
 
 /* aspirasi */
@@ -1438,7 +1587,8 @@ details p {
     .value-card,
     .prog-photo,
     .prog-card,
-    .gal > div,
+    .carousel-track,
+    .carousel-dock,
     .asp > div,
     .vote,
     .faq
@@ -1563,7 +1713,6 @@ details p {
 .nav-toggle,
 .logo,
 .links a,
-.gal > div,
 .prog-card em,
 summary {
   transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out), background .4s var(--ease-out), color .4s var(--ease-out), border-color .4s var(--ease-out), filter .4s var(--ease-out);
@@ -1605,18 +1754,8 @@ summary {
     transform: translateX(4px);
   }
 
-  .gal > div:hover {
-    transform: scale(1.03);
-    z-index: 1;
-  }
-
   html.motion .reveal.show :is(.profile, .prog-card, .visi, .misi, .quote, .prog-photo, .logo-card, .issue-card, .value-card):hover {
     transform: translate3d(0, -4px, 0);
-    transition-delay: 0s;
-  }
-
-  html.motion .reveal.show .gal > div:hover {
-    transform: translate3d(0, -3px, 0) scale(1.02);
     transition-delay: 0s;
   }
 }
@@ -1625,6 +1764,7 @@ summary {
   .btn,
   .theme-toggle,
   .nav-toggle,
+  .carousel-btn,
   .prog-dialog-x,
   .capsule-link,
   .footer-nav a,
@@ -1686,7 +1826,8 @@ html.motion .reveal :is(
   .value-card,
   .prog-photo,
   .prog-card,
-  .gal > div,
+  .carousel-track,
+  .carousel-dock,
   .asp > div,
   .vote,
   .faq
@@ -1713,7 +1854,8 @@ html.motion .reveal.show :is(
   .value-card,
   .prog-photo,
   .prog-card,
-  .gal > div,
+  .carousel-track,
+  .carousel-dock,
   .asp > div,
   .vote,
   .faq
@@ -1731,14 +1873,10 @@ html.motion .reveal.show .asp > div:nth-child(2) {
   transition-delay: .1s;
 }
 
-html.motion .reveal.show .prog-card:nth-child(2),
-html.motion .reveal.show .gal > div:nth-child(2) { transition-delay: .05s; }
-html.motion .reveal.show .prog-card:nth-child(3),
-html.motion .reveal.show .gal > div:nth-child(3) { transition-delay: .1s; }
-html.motion .reveal.show .prog-card:nth-child(4),
-html.motion .reveal.show .gal > div:nth-child(4) { transition-delay: .15s; }
-html.motion .reveal.show .prog-card:nth-child(5),
-html.motion .reveal.show .gal > div:nth-child(5) { transition-delay: .2s; }
+html.motion .reveal.show .prog-card:nth-child(2) { transition-delay: .05s; }
+html.motion .reveal.show .prog-card:nth-child(3) { transition-delay: .1s; }
+html.motion .reveal.show .prog-card:nth-child(4) { transition-delay: .15s; }
+html.motion .reveal.show .prog-card:nth-child(5) { transition-delay: .2s; }
 html.motion .reveal.show .prog-card:nth-child(6) { transition-delay: .25s; }
 html.motion .reveal.show .prog-card:nth-child(7) { transition-delay: .3s; }
 html.motion .reveal.show .prog-card:nth-child(8) { transition-delay: .35s; }
@@ -1986,6 +2124,47 @@ html.motion .reveal.show .dash {
   }
   .prog-w {
     padding-inline: 16px;
+  }
+  .carousel-track {
+    --slide-w: min(70vw, 272px);
+    gap: 4px;
+    padding: 16px calc(50% - var(--slide-w) / 2) 30px;
+  }
+  .carousel-card {
+    border-radius: 20px;
+  }
+  .carousel-dock {
+    margin-top: -38px;
+  }
+  .carousel-pill {
+    gap: 2px;
+    padding: 3px 4px;
+  }
+  .carousel-btn {
+    width: 28px;
+    height: 28px;
+    min-inline-size: 28px;
+    min-block-size: 28px;
+  }
+  .carousel-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+  .carousel-markers {
+    gap: 1px;
+    padding-inline: 1px;
+  }
+  .carousel-markers button {
+    min-inline-size: 14px;
+    min-block-size: 26px;
+    padding: 6px 2px;
+  }
+  .carousel-markers button::after {
+    width: 5px;
+    height: 5px;
+  }
+  .carousel-markers button[aria-current="true"]::after {
+    width: 18px;
   }
   .quote {
     padding: 22px 20px;
@@ -2252,6 +2431,7 @@ details:not([open])::details-content {
 @supports not (scrollbar-width: none) {
   html::-webkit-scrollbar,
   body::-webkit-scrollbar,
+  .carousel-track::-webkit-scrollbar,
   dialog.prog-dialog::-webkit-scrollbar {
     display: none;
     width: 0;

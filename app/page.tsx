@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Countdown } from "@/components/countdown";
+import { GalleryCarousel } from "@/components/gallery-carousel";
 import { Icon } from "@/components/icon";
 import { Motion } from "@/components/motion";
 import { ProgramGrid } from "@/components/program-grid";
@@ -8,7 +9,6 @@ import { SiteHeader } from "@/components/site-header";
 import {
   cabinetPhilosophy,
   faqs,
-  gallery,
   missions,
   pills,
   profiles,
@@ -293,27 +293,7 @@ export default function HomePage() {
 
         <section id="galeri" className="reveal">
           <div className="wrap">
-            <div className="head">
-              <div>
-                <span className="dash" />
-                <h2>Mengenal Lebih Dekat</h2>
-                <p>
-                  Sosok di balik Kabinet Senyawa Berlabuh—kebersamaan, semangat, dan komitmen
-                  Daniel &amp; Kaylila untuk BEM FSM Undip 2027.
-                </p>
-              </div>
-            </div>
-            <div className="gal">
-              {gallery.map((item, index) => (
-                <div
-                  key={`${item.label}-${index}`}
-                  className={item.className}
-                  role="img"
-                  aria-label={item.label}
-                  style={item.position ? { backgroundPosition: item.position } : undefined}
-                />
-              ))}
-            </div>
+            <GalleryCarousel />
           </div>
         </section>
 

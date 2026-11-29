@@ -1,6 +1,8 @@
 import type { LucideIcon, LucideProps } from "lucide-react";
 import {
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   ClipboardCheck,
   Compass,
   Eye,
@@ -28,6 +30,8 @@ import {
 
 const ICONS = {
   "arrow-right": ArrowRight,
+  "chevron-left": ChevronLeft,
+  "chevron-right": ChevronRight,
   "clipboard-check": ClipboardCheck,
   compass: Compass,
   eye: Eye,
