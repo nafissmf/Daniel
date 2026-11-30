@@ -1,14 +1,19 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Caveat, Plus_Jakarta_Sans } from "next/font/google";
+import { Instrument_Serif, Inter, Caveat } from "next/font/google";
 import { getSiteUrl, seo } from "@/lib/seo";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  style: ["normal", "italic"],
-  variable: "--font-plus-jakarta-sans",
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-instrument-serif",
   display: "swap",
 });
 
@@ -70,7 +75,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="id"
       suppressHydrationWarning
-      className={`${plusJakarta.variable} ${caveat.variable} motion`}
+       className={`${inter.variable} ${instrumentSerif.variable} ${caveat.variable} motion`}
     >
       <head>
         <script

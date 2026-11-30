@@ -44,28 +44,21 @@ export default function HomePage() {
       <SiteHeader />
       <Motion />
 
-      <main id="main-content">
-        <header className="hero" id="beranda">
-          <div className="bg ia im" role="img" aria-label="Gedung Rektorat Universitas Diponegoro" />
-          <div
-            className="blob"
-            style={{
-              width: 420,
-              height: 160,
-              right: -120,
-              bottom: 60,
-              borderRadius: "50%",
-              transform: "rotate(-18deg)",
-              zIndex: 2,
-            }}
-          />
+        <main id="main-content">
+          <header className="hero" id="beranda">
+          <video className="hero-video" autoPlay muted loop playsInline preload="metadata" aria-label="Laut yang tenang saat matahari terbenam">
+            <source src="/videos/hero-ocean.mp4" type="video/mp4" />
+          </video>
+          <div className="hero-fallback ia im" aria-hidden="true" />
+          <div className="hero-overlay" aria-hidden="true" />
           <div className="wrap">
             <div className="txt">
-              <span className="tag">{site.cabinet} · Untuk BEM FSM Undip 2027</span>
+              <span className="tag">KABINET SENYAWA BERLABUH · BEM FSM UNDIP 2027</span>
               <h1>
                 Daniel <span>&</span> Kaylila
               </h1>
               <p className="sub">{site.tagline}</p>
+              <p className="hero-description">Ruang berlabuh dan bertumbuh yang menyatukan keberagaman mahasiswa dalam gerak kolektif yang profesional, adaptif, dan inklusif.</p>
               <div className="cta">
                 <a
                   href={site.gdoPdfUrl}
@@ -88,9 +81,6 @@ export default function HomePage() {
                   <Icon name="arrow-right" size={15} />
                 </a>
               </div>
-            </div>
-            <div className="duo">
-              <div className="ph i4 im" role="img" aria-label="Daniel dan Kaylila" />
             </div>
           </div>
           <div className="pills">
