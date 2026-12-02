@@ -31,6 +31,8 @@ export const pills: { icon: IconName; title: string; text: string }[] = [
   { icon: "sprout", title: "Suportif", text: "Saling menguatkan & bertumbuh" },
 ];
 
+export type LogoPartId = "layar" | "ombak" | "bintang" | "all";
+
 export const cabinetPhilosophy = {
   quote:
     "Dalam titik terendah, kautampar angkuh nestapa. Jiwa-jiwa yang resah kauubah bermakna.",
@@ -49,24 +51,32 @@ export const cabinetPhilosophy = {
   },
   logoMeanings: [
     {
+      id: "layar" as LogoPartId,
+      shortLabel: "Layar",
       icon: "sailboat" as IconName,
       title: "Layar",
       description:
         "Dua bidang layar merepresentasikan keberagaman latar belakang, potensi, dan program studi mahasiswa FSM yang saling melengkapi untuk menghasilkan satu kekuatan kolektif.",
     },
     {
+      id: "ombak" as LogoPartId,
+      shortLabel: "Ombak",
       icon: "waves" as IconName,
       title: "Ombak",
       description:
         "Menggambarkan dinamika kehidupan, aspirasi, dan tantangan mahasiswa FSM serta komitmen kabinet untuk selalu adaptif, responsif, dan berdampak berkelanjutan.",
     },
     {
+      id: "bintang" as LogoPartId,
+      shortLabel: "Bintang",
       icon: "sparkles" as IconName,
       title: "Bintang",
       description:
         "Simbol arah dan pedoman perjalanan kabinet yang menegaskan setiap gerak organisasi memiliki tujuan jelas, berlandaskan nilai, dan bermuara pada dampak nyata.",
     },
     {
+      id: "all" as LogoPartId,
+      shortLabel: "Kapal",
       icon: "compass" as IconName,
       title: "Keseluruhan Kapal",
       description:

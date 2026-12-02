@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CabinetLogoShowcase } from "@/components/cabinet-logo-showcase";
 import { Countdown } from "@/components/countdown";
 import { GalleryCarousel } from "@/components/gallery-carousel";
 import { Icon } from "@/components/icon";
@@ -100,59 +101,7 @@ export default function HomePage() {
 
         <section id="tentang" className="reveal">
           <div className="wrap">
-            <div className="about">
-              <div>
-                <span className="dash" />
-                <small>Tentang {site.cabinet}</small>
-                <h2 className="big">Senyawa Berlabuh</h2>
-                <blockquote className="about-quote">
-                  “{cabinetPhilosophy.quote}”
-                  <cite>— {cabinetPhilosophy.quoteSource}</cite>
-                </blockquote>
-                <div className="about-meaning">
-                  <div>
-                    <strong>
-                      {cabinetPhilosophy.senyawa.word}{" "}
-                      <span>{cabinetPhilosophy.senyawa.phonetic}</span>
-                    </strong>
-                    <p>{cabinetPhilosophy.senyawa.meaning}</p>
-                  </div>
-                  <div>
-                    <strong>
-                      {cabinetPhilosophy.berlabuh.word}{" "}
-                      <span>{cabinetPhilosophy.berlabuh.phonetic}</span>
-                    </strong>
-                    <p>{cabinetPhilosophy.berlabuh.meaning}</p>
-                  </div>
-                </div>
-              </div>
-              <div className="about-emblem">
-                <img
-                  src="/images/logo-senyawa-berlabuh.png"
-                  alt="Logo Kabinet Senyawa Berlabuh"
-                  width={552}
-                  height={599}
-                  className="emblem-img"
-                />
-                <div className="script">
-                  Senyawa Merekat,
-                  <br />
-                  Berlabuh Bermanfaat
-                </div>
-              </div>
-            </div>
-
-            <div className="logo-grid">
-              {cabinetPhilosophy.logoMeanings.map((item) => (
-                <article key={item.title} className="card logo-card">
-                  <span className="logo-ic">
-                    <Icon name={item.icon} size={20} />
-                  </span>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </article>
-              ))}
-            </div>
+            <CabinetLogoShowcase />
           </div>
         </section>
 
@@ -334,7 +283,9 @@ export default function HomePage() {
               </div>
               <div className="side">
                 <span className="script">
-                  {site.tagline}
+                  Senyawa Merekat,
+                  <br />
+                  Berlabuh Bermanfaat
                   <br />
                   Untuk BEM FSM Undip 2027
                 </span>
