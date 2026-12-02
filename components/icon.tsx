@@ -5,7 +5,6 @@ import {
   ChevronRight,
   ClipboardCheck,
   Compass,
-  Eye,
   FileText,
   GraduationCap,
   Handshake,
@@ -15,8 +14,10 @@ import {
   Mic,
   Microscope,
   Moon,
+  Rocket,
   Sailboat,
   Scale,
+  ScanEye,
   ShieldCheck,
   Sparkles,
   Sprout,
@@ -25,7 +26,6 @@ import {
   Trees,
   Waves,
   X,
-  Zap,
 } from "lucide-react";
 
 const ICONS = {
@@ -34,7 +34,6 @@ const ICONS = {
   "chevron-right": ChevronRight,
   "clipboard-check": ClipboardCheck,
   compass: Compass,
-  eye: Eye,
   "file-text": FileText,
   "graduation-cap": GraduationCap,
   handshake: Handshake,
@@ -44,8 +43,10 @@ const ICONS = {
   mic: Mic,
   microscope: Microscope,
   moon: Moon,
+  rocket: Rocket,
   sailboat: Sailboat,
   scale: Scale,
+  "scan-eye": ScanEye,
   "shield-check": ShieldCheck,
   sparkles: Sparkles,
   sprout: Sprout,
@@ -54,7 +55,6 @@ const ICONS = {
   trees: Trees,
   waves: Waves,
   x: X,
-  zap: Zap,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof ICONS | "instagram";

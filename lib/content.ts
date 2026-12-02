@@ -26,7 +26,7 @@ export const navLinks = [
 ];
 
 export const pills: { icon: IconName; title: string; text: string }[] = [
-  { icon: "zap", title: "Proaktif", text: "Inisiatif & berorientasi solusi" },
+  { icon: "rocket", title: "Proaktif", text: "Inisiatif & berorientasi solusi" },
   { icon: "handshake", title: "Mutual Respect", text: "Setara & saling menghargai" },
   { icon: "sprout", title: "Suportif", text: "Saling menguatkan & bertumbuh" },
 ];

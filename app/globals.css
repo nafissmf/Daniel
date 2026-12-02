@@ -2888,16 +2888,23 @@ section:nth-of-type(even) {
 
 .visi {
   border-radius: 26px 26px 70px 26px;
-  min-height: 360px;
-  padding: clamp(30px, 5vw, 70px);
+  min-height: 320px;
+  padding: clamp(28px, 4vw, 48px);
   box-shadow: var(--shadow);
+}
+
+.visi h2 {
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+  margin-bottom: 16px;
 }
 
 .visi p {
   font-family: var(--font-instrument-serif), Georgia, serif;
-  font-size: clamp(1.7rem, 3vw, 2.65rem);
-  line-height: 1.05;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  line-height: 1.48;
+  letter-spacing: .005em;
   font-weight: 400;
+  color: rgba(255, 255, 255, .95);
 }
 
 .misi {
@@ -3164,6 +3171,9 @@ dialog.prog-dialog {
     margin-top: -62px;
     padding-top: 62px;
   }
+  .hero-video {
+    object-position: 80% 50%;
+  }
   .hero .txt {
     padding-block: 14vh 17vh;
   }
@@ -3206,6 +3216,12 @@ dialog.prog-dialog {
   }
   section {
     padding-block: 52px;
+  }
+  .hero-video {
+    object-position: 87% 50%;
+  }
+  .hero-overlay {
+    background: linear-gradient(180deg, rgba(5, 24, 34, .44), rgba(5, 24, 34, .28) 46%, rgba(5, 24, 34, .72));
   }
   .hero .tag {
     font-size: .56rem;

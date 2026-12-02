@@ -162,7 +162,7 @@ export default function HomePage() {
             <div className="vm">
               <div className="visi ib im">
                 <h2 className="h-icon">
-                  <Icon name="eye" size={24} />
+                  <Icon name="scan-eye" size={24} />
                   <span>Visi</span>
                 </h2>
                 <p>“{vision}”</p>
