@@ -25,5 +25,32 @@ export function Motion() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (
+      !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const cardSelector =
+      ".logo-card, .profile, .issue-card, .value-card, .prog-card, .misi, .visi, .quote";
+
+    const onPointerMove = (event: PointerEvent) => {
+      const target =
+        event.target instanceof Element
+          ? event.target.closest<HTMLElement>(cardSelector)
+          : null;
+      if (!target) return;
+
+      const rect = target.getBoundingClientRect();
+      target.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+      target.style.setProperty("--my", `${event.clientY - rect.top}px`);
+    };
+
+    document.addEventListener("pointermove", onPointerMove, { passive: true });
+    return () => document.removeEventListener("pointermove", onPointerMove);
+  }, []);
+
   return null;
 }

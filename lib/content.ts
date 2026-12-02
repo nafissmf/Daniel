@@ -4,7 +4,7 @@ export const site = {
   cabinet: "Kabinet Senyawa Berlabuh",
   tagline: "Senyawa Merekat, Berlabuh Bermanfaat",
   greeting: "Salam Berlabuh",
-  title: "Kabinet Senyawa Berlabuh — Daniel & Kaylila | BEM FSM Undip 2027",
+  title: "Kabinet Senyawa Berlabuh — Daniel & Kaylila | Untuk BEM FSM Undip 2027",
   description:
     "Grand Design Organization Kabinet Senyawa Berlabuh (Daniel Lamganda Tua Gultom & Kaylila Alexandra Nesta), pasangan calon Ketua dan Wakil Ketua BEM FSM Universitas Diponegoro 2027. Senyawa Merekat, Berlabuh Bermanfaat.",
   domain: "https://www.senyawaberlabuh.my.id",
@@ -391,7 +391,7 @@ export const faqs = [
       "Senyawa melambangkan peleburan harmoni keberagaman potensi dan program studi di FSM menjadi satu kesatuan yang solid, sedangkan Berlabuh bermakna kepastian arah gerak, ruang aman yang suportif, dan pengabdian tulus hingga seluruh amanah selesai tuntas.",
   },
   {
-    question: "Apa isu strategis utama yang dikawal BEM FSM Undip 2027?",
+    question: "Apa isu strategis utama yang dikawal untuk BEM FSM Undip 2027?",
     answer:
       "Isu Kesejahteraan Mahasiswa dengan tiga fokus utama: kepastian dan transparansi tindak lanjut aspirasi (termasuk honorarium aslab/asprak, sarana laboratorium, dan birokrasi proposal), penyusunan pedoman dukungan awal serta rujukan kasus kekerasan bersama Satgas PPK Undip, serta pemerataan akses kemahasiswaan hingga PSDKU Informatika Rembang.",
   },

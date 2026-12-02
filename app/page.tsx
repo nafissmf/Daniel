@@ -54,7 +54,7 @@ export default function HomePage() {
           <div className="hero-overlay" aria-hidden="true" />
           <div className="wrap">
             <div className="txt">
-              <span className="tag">KABINET SENYAWA BERLABUH · BEM FSM UNDIP 2027</span>
+              <span className="tag">KABINET SENYAWA BERLABUH · UNTUK BEM FSM UNDIP 2027</span>
               <h1>
                 Daniel <span>&</span> Kaylila
               </h1>
@@ -139,7 +139,7 @@ export default function HomePage() {
                 <h2>Isu Strategis</h2>
                 <p>
                   Isu Kesejahteraan Mahasiswa sebagai persoalan jangka panjang yang menjadi fokus
-                  pengawalan BEM FSM Undip 2027.
+                  pengawalan untuk BEM FSM Undip 2027.
                 </p>
               </div>
             </div>
